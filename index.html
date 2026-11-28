@@ -6,20 +6,89 @@
     <!-- ไม่มีไอคอนของเว็บ กำหนดค่าว่างไว้เพื่อไม่ให้ Browser ขอ favicon.ico -->
     <link rel="icon" href="data:," />
     <title>ระบบยืม-คืนอุปกรณ์</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <main>
-      <h1>ระบบยืม-คืนอุปกรณ์</h1>
+    <div class="page-bg" aria-hidden="true"></div>
 
-      <!-- CP4: เปลี่ยน ... เป็นชื่อของตัวเอง (ไม่ต้องใส่รหัสนักศึกษา) -->
-      <p id="developer">ผู้พัฒนา: Kittipoom</p>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="brand-row">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" />
+              <path d="m3.3 7 8.7 5 8.7-5" />
+              <path d="M12 22V12" />
+            </svg>
+          </div>
+          <div>
+            <span class="eyebrow">Equipment Inventory</span>
+            <h1>ระบบยืม-คืนอุปกรณ์</h1>
+          </div>
+        </div>
 
-      <p id="summary">กำลังโหลดข้อมูล</p>
+        <div class="header-meta">
+          <!-- CP4: เปลี่ยน ... เป็นชื่อของตัวเอง (ไม่ต้องใส่รหัสนักศึกษา) -->
+          <p id="developer">ผู้พัฒนา: Kittipoom</p>
+          <p id="summary">กำลังโหลดข้อมูล</p>
+        </div>
+      </header>
 
-      <!-- CP5: รายการอุปกรณ์จะแสดงในกล่องนี้ -->
-      <ul id="equipment-list"></ul>
+      <section class="stats-grid" aria-label="สรุปสถานะอุปกรณ์">
+        <div class="stat-card">
+          <span class="stat-label">อุปกรณ์ทั้งหมด</span>
+          <strong id="stat-total" class="stat-value">-</strong>
+        </div>
+        <div class="stat-card stat-card--available">
+          <span class="stat-label">พร้อมให้ยืม (ว่าง)</span>
+          <strong id="stat-available" class="stat-value">-</strong>
+        </div>
+        <div class="stat-card stat-card--borrowed">
+          <span class="stat-label">กำลังถูกยืม</span>
+          <strong id="stat-borrowed" class="stat-value">-</strong>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="ค้นหาและกรองรายการ">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            id="search-input"
+            type="search"
+            placeholder="ค้นหาชื่ออุปกรณ์..."
+            aria-label="ค้นหาชื่ออุปกรณ์"
+          />
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="กรองตามสถานะ">
+          <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
+            ทั้งหมด
+          </button>
+          <button type="button" class="filter-btn" data-filter="available" role="tab" aria-selected="false">
+            ว่าง
+          </button>
+          <button type="button" class="filter-btn" data-filter="borrowed" role="tab" aria-selected="false">
+            ถูกยืม
+          </button>
+        </div>
+      </section>
+
+      <section class="list-section" aria-label="รายการอุปกรณ์">
+        <!-- CP5: รายการอุปกรณ์จะแสดงในกล่องนี้ -->
+        <ul id="equipment-list"></ul>
+        <p id="empty-state" class="empty-state" hidden>ไม่พบอุปกรณ์ที่ตรงกับคำค้นหาหรือตัวกรอง</p>
+      </section>
     </main>
+
     <script type="module" src="/main.js"></script>
   </body>
 </html>
