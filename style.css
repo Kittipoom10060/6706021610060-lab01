@@ -113,6 +113,10 @@ h1 {
   color: blue;
 }
 
+h2 {
+  color: #c2410c;
+}
+
 .header-meta {
   display: flex;
   flex-wrap: wrap;
